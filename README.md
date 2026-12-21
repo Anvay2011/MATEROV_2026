@@ -1,3 +1,11 @@
+> **About this fork.** This is my copy of our team's code for the **MATE ROV 2026 competition (Ranger class)**, team The Orcas. The original is [BMWareSPEEDY/MATEROV_26_codes](https://github.com/BMWareSPEEDY/MATEROV_26_codes), and credit is shared with the whole team.
+>
+> **Result:** national champions (Ranger class), and the **Sharkpedo Legacy Award** at the MATE ROV World Championship 2026, chosen from 86 teams worldwide (college teams included). In 2025 we were also national champions and received a US Navy coin.
+>
+> **My part:** the ESP32 vehicle-control firmware (`code.ino`, 6-thruster mixer), the profiling-float firmware (`buoy_30sechold.ino`), the mission scorer (`mate_scorer.html`) and the printed parts in `3D MODELS/` (thruster guards, vertical support, camera holder).
+>
+> ▶️ [ORCA Mark I video](https://youtu.be/1FSzK9ZOGxU)
+
 # MATE ROV 2026 — Competition Software & Telemetry Suite
 
 Software, embedded control firmware, computer vision pipelines, and CAD generation tools built for the **MATE ROV 2026 Competition** (Ranger Class).
@@ -111,3 +119,7 @@ For deep-dive documentation on individual subsystems, see:
 ## License
 
 Created for the MATE ROV Competition 2026. Code and design files are shared for educational and competitive review.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
