@@ -2,13 +2,29 @@
 >
 > **Result:** MATE ROV India national champions 2026 (Ranger class), and the **Sharkpedo Legacy Award** for open-source design and innovation at the MATE ROV World Championship 2026 (US$500 prize), chosen from 86 teams worldwide (college teams included). In 2025, as the Bangalore Bullsharks, we were also national champions and received the US Navy coin at the World Championship in Alpena, Michigan.
 >
-> **My part:** the ESP32 vehicle-control firmware (`code.ino`, 6-thruster mixer), the profiling-float firmware (`buoy_30sechold.ino`), the mission scorer (`mate_scorer.html`) and the printed parts in `3D MODELS/` (thruster guards, vertical support, camera holder).
+> **My part:** the ESP32 vehicle-control firmware (`firmware/code/code.ino`, 6-thruster mixer), the profiling-float firmware (`firmware/buoy_30sechold/buoy_30sechold.ino`), the mission scorer (`mate_scorer.html`) and the printed parts in `3D MODELS/` (thruster guards, vertical support, camera holder).
 >
-> ▶️ [ORCA Mark I video](https://youtu.be/1FSzK9ZOGxU)
 
 # MATE ROV 2026 — Competition Software & Telemetry Suite
 
 Software, embedded control firmware, computer vision pipelines, and CAD generation tools built for the **MATE ROV 2026 Competition** (Ranger Class).
+
+## Videos
+
+From our team channel, **[The Orcas on YouTube](https://www.youtube.com/@TheOrcasMATEROV)**:
+
+- ▶️ [ORCA Mark I, our 2026 ROV](https://youtu.be/1FSzK9ZOGxU)
+- ▶️ [Our Round 1 at Nationals 2026](https://youtu.be/XRKvQqTCfb0)
+- ▶️ [Round 1 at Nationals](https://youtu.be/VV-UYJSZtUk)
+- ▶️ [Vertical profiling complete](https://youtu.be/QwxjAXXLbzU)
+- ▶️ [Float testing](https://youtu.be/ue82DBsWPnY)
+- ▶️ [Frame building](https://youtu.be/igI_M96dlhI)
+- ▶️ [Control box testing](https://youtu.be/D80Mi5tnbdI)
+
+Leviathan Mark I, our ROV for the 2025 nationals:
+
+- ▶️ [First testing of Leviathan Mark I](https://youtu.be/kw7FJIsqUBE)
+- ▶️ [Explaining Leviathan Mark I](https://youtu.be/N-voDfOjJSk)
 
 > **Note:** For educational and competition evaluation purposes.
 
@@ -19,9 +35,9 @@ Software, embedded control firmware, computer vision pipelines, and CAD generati
 This repository houses the full software stack supporting mission tasks across robotics control, computer vision, photogrammetry, and telemetry:
 
 - **Task 1.2 — Coral Garden Measurement & CAD Modeling:** Sub-pixel photogrammetric measurement tool to calculate unknown pipe dimensions from underwater optical reference frames, alongside parametric OpenSCAD/STL generator scripts for structural reproduction.
-- **Task 4.2 — Invasive Species Detection:** Custom YOLOv8 pipeline for identifying European Green Crabs with single-image inference and real-time live camera streams (Metal Performance Shaders / CUDA / CPU compatible).
-- **Vehicle Control Firmware (`code.ino`):** ESP32 flight controller software implementing a 6-thruster holonomic drive vector mixer from 4-channel RC PWM inputs with interrupt-driven pulse width timing.
-- **Autonomous Profiling Float Firmware (`buoy_30sechold.ino`):** Dual-cycle depth profiling buoy running MS5837 pressure sensor feedback via I2C, staged thruster depth-hold state machine, and Bluetooth telemetry streaming.
+- **Task 4.2 — Invasive Species Detection:** Custom YOLOv8 pipeline for identifying European Green Crabs with single-image inference and real-time live camera streams (Apple Silicon GPU or CPU).
+- **Vehicle Control Firmware (`firmware/code/code.ino`):** ESP32 flight controller software implementing a 6-thruster holonomic drive vector mixer from 4-channel RC PWM inputs with interrupt-driven pulse width timing.
+- **Autonomous Profiling Float Firmware (`firmware/buoy_30sechold/buoy_30sechold.ino`):** Dual-cycle depth profiling buoy running MS5837 pressure sensor feedback via I2C, staged thruster depth-hold state machine, and Bluetooth telemetry streaming.
 - **Ranger Class Mission Scorer (`mate_scorer.html`):** Standalone zero-dependency HTML5/CSS/JS mission score tracking and penalty calculation cockpit.
 - **3D Printable Components (`3D MODELS/`):** Production STLs for thruster propeller guards, vertical supports, and camera mounts.
 
@@ -36,14 +52,16 @@ This repository houses the full software stack supporting mission tasks across r
 │   ├── crab_detection/     # Training dataset, data.yaml, and trained model weights (best.pt)
 │   ├── images/             # High-resolution underwater camera test captures
 │   └── stl/                # Reference coral garden and frame STLs
-├── buoy_30sechold.ino      # ESP32 autonomous profiling float firmware
-├── code.ino                # ESP32 6-thruster vector mixer firmware
 ├── docs/                   # Detailed subsystem documentation
 │   ├── hardware-and-firmware.md  # Thruster mapping, pinouts, and float state machine
 │   ├── vision-and-cv.md          # YOLOv8 pipeline and photogrammetric measurement
 │   └── cad-and-mechanics.md      # Parametric models and 3D printable parts
+├── firmware/
+│   ├── code/               # ESP32 6-thruster vector mixer firmware
+│   └── buoy_30sechold/     # ESP32 autonomous profiling float firmware
 ├── mate_scorer.html        # Interactive MATE Ranger Class mission scoring tool
 ├── README.md               # Repository entry point
+├── requirements.txt        # Python packages
 └── src/
     ├── main.py             # Interactive CLI launcher
     ├── crab_detection/     # YOLOv8 training and inference scripts
@@ -64,15 +82,15 @@ This repository houses the full software stack supporting mission tasks across r
 
 ```bash
 # Clone the repository
-git clone https://github.com/BMWareSPEEDY/MATEROV_26_codes.git
-cd MATEROV_26_codes
+git clone https://github.com/Anvay2011/MATEROV_2026.git
+cd MATEROV_2026
 
 # Create and activate virtual environment
 python3 -m venv venv
 source venv/bin/activate
 
 # Install dependencies
-pip install opencv-python numpy ultralytics torch pyvista solidpython2
+pip install -r requirements.txt
 ```
 
 ### Launch Interactive Suite
@@ -93,11 +111,11 @@ This launches the top-level menu to trigger:
 
 ### 1. Computer Vision & Photogrammetry (`src/`)
 - **Pipe Length Measurement:** Interactive OpenCV tool (`measurement_tool.py`) applying a 4× magnification sub-pixel magnifier. Users calibrate reference scale (e.g. 10 cm tile) and accurately calculate target pipe lengths in the pool.
-- **YOLOv8 Crab Detection:** Target detection (`inference.py` / `live_inference.py`) fine-tuned on custom datasets for underwater European Green Crab recognition. Exports bounding box metrics, confidence scores, and detection snapshots.
+- **YOLOv8 Crab Detection:** Target detection (`inference.py` / `live_inference.py`) fine-tuned on custom datasets for underwater European Green Crab recognition. Exports confidence scores and detection snapshots. The training set is small (18 images, made from a handful of originals) and there was no separate validation set, so its accuracy on new images has not been measured.
 
 ### 2. Embedded & ROV Control (`*.ino`)
-- **Vector Thruster Mixer (`code.ino`):** Interrupt-based RC PWM reader (channels 1–4) driving 6 ESCs. Computes forward/back, strafe, yaw, and vertical thrust components with deadzone filtering and signal safety clamps.
-- **Autonomous Profiling Float (`buoy_30sechold.ino`):** Simulates an oceanographic profiling float across two dive cycles: submerging to 1.0 m, holding for 30 seconds via dynamic thruster pulsing, ascending to 0.4 m, holding, resurfacing, and offloading log packets over Bluetooth Serial.
+- **Vector Thruster Mixer (`firmware/code/code.ino`):** Interrupt-based RC PWM reader (channels 1–4) driving 6 ESCs. Computes forward/back, strafe, yaw, and vertical thrust components with deadzone filtering and signal safety clamps. There is no signal-loss failsafe: if the RC signal stops, the last stick position stays active.
+- **Autonomous Profiling Float (`firmware/buoy_30sechold/buoy_30sechold.ino`):** Simulates an oceanographic profiling float across two dive cycles: submerging to 1.0 m, holding for 30 seconds via dynamic thruster pulsing, ascending to 0.4 m, holding, resurfacing, and offloading log packets over Bluetooth Serial.
 
 ### 3. Mission Scorer (`mate_scorer.html`)
 Open `mate_scorer.html` directly in any modern browser to calculate score tallies across:
@@ -110,16 +128,12 @@ Open `mate_scorer.html` directly in any modern browser to calculate score tallie
 ## Documentation
 
 For deep-dive documentation on individual subsystems, see:
-- [Hardware & Firmware Guide](file:///Users/ashishpaliwal/MATEROV_26_codes/docs/hardware-and-firmware.md)
-- [Vision & Photogrammetry Guide](file:///Users/ashishpaliwal/MATEROV_26_codes/docs/vision-and-cv.md)
-- [CAD & Mechanical Design](file:///Users/ashishpaliwal/MATEROV_26_codes/docs/cad-and-mechanics.md)
+- [Hardware & Firmware Guide](docs/hardware-and-firmware.md)
+- [Vision & Photogrammetry Guide](docs/vision-and-cv.md)
+- [CAD & Mechanical Design](docs/cad-and-mechanics.md)
 
 ---
 
 ## License
 
-Created for the MATE ROV Competition 2026. Code and design files are shared for educational and competitive review.
-
-## Licence
-
-MIT, see [LICENSE](LICENSE).
+Created for the MATE ROV Competition 2026. MIT, see [LICENSE](LICENSE).

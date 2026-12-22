@@ -36,9 +36,9 @@ Task 4.2 focuses on automated monitoring of invasive European Green Crabs (*Carc
 
 ### Model Architecture & Training
 - **Backbone:** Ultralytics YOLOv8 object detection model.
-- **Weights:** Fine-tuned weights stored in `assets/crab_detection/models/best.pt`.
-- **Dataset:** Formatted according to YOLO specifications (`assets/crab_detection/data.yaml`), annotated across varied lighting conditions, water columns, and substrate textures.
-- **Training Script (`train.py`):** Configured with AdamW optimizer, augmentations (hue/saturation jitter, mosaic), and automatic device targeting (Apple Silicon MPS or NVIDIA CUDA).
+- **Weights:** Fine-tuned weights stored in `assets/crab_detection/models/best.pt`. Inside this file the Jonah crab class is still spelled "John Crab".
+- **Dataset:** Formatted according to YOLO specifications (`src/crab_detection/data.yaml`): 18 augmented images made from a handful of originals. There is no separate validation set, so the training script validates on the training images. Its scores say nothing about new images.
+- **Training Script (`train.py`):** YOLOv8s, 100 epochs at 800 px with Ultralytics' default optimizer and augmentations, on Apple Silicon (MPS) or CPU.
 
 ### Inference Modes
 1. **Single Image Inference (`inference.py`):**

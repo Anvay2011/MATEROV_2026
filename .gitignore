@@ -156,3 +156,5 @@ cython_debug/
 .claude/
 GEMINI.md
 MEMORY.md
+
+*.cache

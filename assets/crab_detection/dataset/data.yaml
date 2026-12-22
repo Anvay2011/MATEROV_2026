@@ -3,7 +3,7 @@ val: ../valid/images
 test: ../test/images
 
 nc: 3
-names: ['European green crab', 'John Crab', 'Native rock crab']
+names: ['European green crab', 'Jonah crab', 'Native rock crab']
 
 roboflow:
   workspace: arrohan-project-2025

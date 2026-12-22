@@ -1,0 +1,6 @@
+opencv-python
+numpy
+ultralytics
+torch
+solidpython2
+pyvista  # 3D preview of the coral garden model

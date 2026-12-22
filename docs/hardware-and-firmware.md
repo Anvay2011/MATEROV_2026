@@ -4,7 +4,7 @@ This document details the embedded software architecture, pin configurations, an
 
 ---
 
-## 1. ROV Motor Mixer (`code.ino`)
+## 1. ROV Motor Mixer (`firmware/code/code.ino`)
 
 The primary ROV flight firmware receives 4-channel PWM input from an RC receiver, normalizes the inputs with deadband rejection, and mixes the signals into 6 independent electronic speed controller (ESC) outputs.
 
@@ -29,17 +29,19 @@ The primary ROV flight firmware receives 4-channel PWM input from an RC receiver
 - **Deadband Normalization:** A `±50 µs` deadband around center suppresses stick jitter, normalizing output to `[-1.0, 1.0]`.
 - **Planar Vector Mixing:**
   ```text
-  FL = Forward + Crab + Yaw
-  FR = Forward - Crab - Yaw
-  BL = Forward - Crab + Yaw
-  BR = Forward + Crab - Yaw
+  FL = Forward - Crab + Yaw
+  FR = Forward + Crab - Yaw
+  BL = Forward + Crab + Yaw
+  BR = Forward - Crab - Yaw
   ```
+  These are the signs the code uses. The comment table inside `code.ino` shows the crab column the other way round.
 - **Scale Clamping:** Vector outputs exceeding unit magnitude are dynamically rescaled to prevent actuator clipping and preserve directional priority.
+- **No signal-loss failsafe:** if the RC signal stops, the last pulse widths are kept, so the thrusters keep running. Add a timeout before reusing this firmware.
 - **Vertical Drive:** Symmetrically assigns vertical axis stick input directly to Motor 5 and Motor 6.
 
 ---
 
-## 2. Autonomous Profiling Float (`buoy_30sechold.ino`)
+## 2. Autonomous Profiling Float (`firmware/buoy_30sechold/buoy_30sechold.ino`)
 
 Firmware for an autonomous vertical profiling buoy designed to collect water column depth profiles and transmit telemetry upon surfacing.
 
@@ -65,4 +67,4 @@ The profiling cycle executes through an autonomous 9-stage sequence:
 | `8` | Resurface | Surface (`< 0.5 m`) | — | Shut down thruster; initiate Bluetooth telemetry upload |
 
 ### Data Logging
-Records periodic timestamped depth samples into a circular memory buffer and streams comma-separated telemetry (`timestamp_ms, depth_m`) over Bluetooth upon task completion.
+Records a timestamped depth sample every 5 s into a fixed array of 20 samples, so logging stops after about 100 s even if the mission is still running. After surfacing it sends the log over Bluetooth as text lines: `Time(ms): 5000 | Depth(m): 0.52`.
