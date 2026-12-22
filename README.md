@@ -7,6 +7,9 @@
 
 # MATE ROV 2026 — Competition Software & Telemetry Suite
 
+![ORCA Mark I, our 2026 ROV, underwater](assets/images/orca_mark_1.jpg)
+<sub>ORCA Mark I, our 2026 ROV.</sub>
+
 Software, embedded control firmware, computer vision pipelines, and CAD generation tools built for the **MATE ROV 2026 Competition** (Ranger Class).
 
 ## Videos
@@ -120,7 +123,7 @@ This launches the top-level menu to trigger:
 - **Autonomous Profiling Float (`firmware/buoy_30sechold/buoy_30sechold.ino`):** Simulates an oceanographic profiling float across two dive cycles: submerging to 1.0 m, holding for 30 seconds via dynamic thruster pulsing, ascending to 0.4 m, holding, resurfacing, and offloading log packets over Bluetooth Serial.
 
 ### 3. Mission Scorer (`mate_scorer.html`)
-Open `mate_scorer.html` directly in any modern browser to calculate score tallies across:
+**[Open the scorer in your browser](https://anvay2011.github.io/MATEROV_2026/mate_scorer.html)**, or open `mate_scorer.html` from a copy of this repo, to calculate score tallies across:
 - Primary missions (Coral Garden, Biofouling & Invasive Species, Floats)
 - Safety checks, run times, and penalty points
 - Live breakdown with instant reset and print-ready summary
