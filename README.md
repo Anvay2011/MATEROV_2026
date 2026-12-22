@@ -13,18 +13,20 @@ Software, embedded control firmware, computer vision pipelines, and CAD generati
 
 From our team channel, **[The Orcas on YouTube](https://www.youtube.com/@TheOrcasMATEROV)**:
 
+**2026 season**
+
 - ▶️ [ORCA Mark I, our 2026 ROV](https://youtu.be/1FSzK9ZOGxU)
 - ▶️ [Our Round 1 at Nationals 2026](https://youtu.be/XRKvQqTCfb0)
-- ▶️ [Round 1 at Nationals](https://youtu.be/VV-UYJSZtUk)
 - ▶️ [Vertical profiling complete](https://youtu.be/QwxjAXXLbzU)
+
+**2025 season**, with our earlier ROV, Leviathan Mark I
+
+- ▶️ [Round 1 at Nationals 2025](https://youtu.be/VV-UYJSZtUk)
+- ▶️ [First testing of Leviathan Mark I](https://youtu.be/kw7FJIsqUBE)
+- ▶️ [Explaining Leviathan Mark I](https://youtu.be/N-voDfOjJSk)
 - ▶️ [Float testing](https://youtu.be/ue82DBsWPnY)
 - ▶️ [Frame building](https://youtu.be/igI_M96dlhI)
 - ▶️ [Control box testing](https://youtu.be/D80Mi5tnbdI)
-
-Leviathan Mark I, our ROV for the 2025 nationals:
-
-- ▶️ [First testing of Leviathan Mark I](https://youtu.be/kw7FJIsqUBE)
-- ▶️ [Explaining Leviathan Mark I](https://youtu.be/N-voDfOjJSk)
 
 > **Note:** For educational and competition evaluation purposes.
 
