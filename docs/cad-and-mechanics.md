@@ -11,9 +11,16 @@ Overview of the 3D computer-aided design (CAD) workflow, parametric SolidPython 
 - `coral_garden_gen.py`: Specialized generator for task layout replication.
 
 ### Pipeline
-1. Takes measurements derived from `measurement_tool.py` (pipe heights, base widths, cross branches).
+1. Takes the measured lengths, typed into the `specs` table at the top of `3D_model_gen.py`.
 2. Generates parametric OpenSCAD scripts (`assets/cad/pvc_temp.scad` and `assets/cad/tiles_temp.scad`).
 3. Invokes the local OpenSCAD engine via CLI to compile high-resolution triangular mesh STLs (`assets/stl/pvc_frame.stl` and `assets/stl/coral_tiles.stl`).
+
+### Before you run it
+
+We used these scripts on one Mac, and two things in both of them need attention:
+
+- **OpenSCAD path:** `openscad_path` is set to `/Applications/OpenSCAD-2021.01.app/Contents/MacOS/OpenSCAD`. Change it to where OpenSCAD is on your computer.
+- **Folders:** `BASE_DIR` stops at `src/` instead of the repo root, so the scripts write to `src/assets/`, not `assets/`, and stop with `FileNotFoundError` if it isn't there. Either create the folders (`mkdir -p src/assets/cad src/assets/stl`) or add one more `os.path.dirname(...)` to `BASE_DIR`.
 
 ### Execution
 ```bash

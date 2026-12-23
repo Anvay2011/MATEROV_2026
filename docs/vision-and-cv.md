@@ -10,22 +10,28 @@ This document outlines the computer vision architectures, image processing tools
 Task 1.2 requires measuring unknown PVC pipe dimensions of underwater structures from ROV camera feeds using a known reference object (e.g. 10.0 cm coral base tile or reference pipe diameter).
 
 ### Core Scripts
-- `measurement_tool.py`: Main interactive measurement interface.
-- `measure.py`: Standalone calculation and coordinate transformation routines.
+- `measurement_tool.py`: Measures on a saved photo (`IMAGE_PATH` at the top of the file, `assets/images/IMG_2257.jpeg` by default).
+- `measure.py`: The same method on a live camera; freeze a frame, then measure on it.
 
 ### Key Capabilities
-- **Sub-Pixel Magnification Loupe:** Implements a dynamic `300×300` pixel zoom window centered on the mouse cursor with a 4× scaling factor, allowing millimetric vertex placement despite water turbidity.
-- **Reference Calibration:** User selects two endpoints on a known object (e.g., standard tile) and enters the physical length in centimeters to establish the `pixels_per_metric` ratio.
-- **Sequential Multi-Segment Tracking:** Once calibrated, users click successive segment endpoints to instantly compute Euclidean lengths and export results into structured CSV logs.
+- **Zoom window:** A `300×300` pixel window shows the area around the mouse cursor at 4×, with a crosshair, to help place points accurately.
+- **Reference calibration:** The first two clicks mark a known object (e.g. the standard tile). Type its length in the terminal to set the `pixels_per_metric` scale.
+- **Repeat and average:** Each later pair of clicks is one measurement. After five, the terminal prints the average.
+- Results are printed in the terminal only. Nothing is saved to a file.
 
-### Usage Example
+### Usage
 ```bash
-python3 src/pipe_measurement/measurement_tool.py
+python3 src/pipe_measurement/measurement_tool.py   # saved photo
+python3 src/pipe_measurement/measure.py            # live camera
 ```
-- **Left Click:** Mark point
-- **Right Click:** Reset current point selection
-- **Key `c`:** Clear all measurements
-- **Key `q`:** Save and exit
+
+| Input | `measurement_tool.py` | `measure.py` |
+| :--- | :--- | :--- |
+| Left click | Mark a point | Mark a point |
+| `Space` | Exit (any key exits) | Freeze the frame |
+| `r` | Exit | Clear the points and go back to live video |
+| `c` | Exit | Clear the scale |
+| `Esc` | Exit | Quit |
 
 ---
 
@@ -37,18 +43,18 @@ Task 4.2 focuses on automated monitoring of invasive European Green Crabs (*Carc
 ### Model Architecture & Training
 - **Backbone:** Ultralytics YOLOv8 object detection model.
 - **Weights:** Fine-tuned weights stored in `assets/crab_detection/models/best.pt`. Inside this file the Jonah crab class is still spelled "John Crab".
-- **Dataset:** Formatted according to YOLO specifications (`src/crab_detection/data.yaml`): 18 augmented images made from a handful of originals. There is no separate validation set, so the training script validates on the training images. Its scores say nothing about new images.
+- **Dataset:** Formatted according to YOLO specifications (`src/crab_detection/data.yaml`): 18 augmented images made from a handful of originals. There is no separate validation set, so the training script validates on the training images. Its scores say nothing about new images. The other file, `assets/crab_detection/dataset/data.yaml`, is the untouched Roboflow export: it points to `valid` and `test` folders that were never part of the dataset, so don't train with it.
 - **Training Script (`train.py`):** YOLOv8s, 100 epochs at 800 px with Ultralytics' default optimizer and augmentations, on Apple Silicon (MPS) or CPU.
 
 ### Inference Modes
 1. **Single Image Inference (`inference.py`):**
-   - Loads image from `assets/images/` or user input.
+   - Loads `assets/crab_detection/test_images/Crab_test_1.jpg` (`TEST_IMAGE` at the bottom of the file).
    - Applies non-maximum suppression (IoU threshold 0.70, confidence threshold 0.45).
-   - Draws labeled bounding boxes and saves annotated images to `output/`.
-2. **Real-Time Video Stream (`live_inference.py`):**
-   - Connects to USB/UVC ROV onboard camera.
-   - Overlays real-time detection bounding boxes, confidence tags, and FPS counter.
-   - Supports key shortcuts: `s` to freeze and export frame, `q` to quit stream.
+   - Draws labeled bounding boxes and saves the annotated image and a CSV of the detections to `output/`.
+2. **Live camera (`live_inference.py`):**
+   - Shows the feed from camera 0 (USB or built-in). Detection does not run on the moving video.
+   - `Space` runs detection on the current frame, shows the boxes and the crab count, and saves the image and a CSV to `output/`.
+   - `c` closes the result and goes back to the feed; `q` quits.
 
 ### Running Inference
 ```bash

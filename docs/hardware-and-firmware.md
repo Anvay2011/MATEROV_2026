@@ -48,7 +48,8 @@ Firmware for an autonomous vertical profiling buoy designed to collect water col
 ### Hardware Interfaces
 - **Pressure & Depth Sensor:** MS5837 high-resolution digital pressure sensor on I2C (`SDA: GPIO 21`, `SCL: GPIO 22`).
 - **Thruster Control:** Low-side switch or single ESC on `GPIO 13`.
-- **Wireless Telemetry:** Dual-mode Bluetooth Serial (`SerialBT`) with automatic reconnect.
+- **Wireless Telemetry:** Classic Bluetooth serial (`BluetoothSerial.h`).
+- **Board:** Use an original ESP32 (select **ESP32 Dev Module**) with the ESP32 board package 3.x. The ESP32-S3 and ESP32-C3 have no classic Bluetooth, so this sketch does not compile for them.
 
 ### Mission State Machine
 

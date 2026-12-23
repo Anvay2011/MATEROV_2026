@@ -39,8 +39,8 @@ From our team channel, **[The Orcas on YouTube](https://www.youtube.com/@TheOrca
 
 This repository houses the full software stack supporting mission tasks across robotics control, computer vision, photogrammetry, and telemetry:
 
-- **Task 1.2 — Coral Garden Measurement & CAD Modeling:** Sub-pixel photogrammetric measurement tool to calculate unknown pipe dimensions from underwater optical reference frames, alongside parametric OpenSCAD/STL generator scripts for structural reproduction.
-- **Task 4.2 — Invasive Species Detection:** Custom YOLOv8 pipeline for identifying European Green Crabs with single-image inference and real-time live camera streams (Apple Silicon GPU or CPU).
+- **Task 1.2 — Coral Garden Measurement & CAD Modeling:** Photogrammetric measurement tool with a zoom window to calculate unknown pipe dimensions from underwater optical reference frames, alongside parametric OpenSCAD/STL generator scripts for structural reproduction.
+- **Task 4.2 — Invasive Species Detection:** Custom YOLOv8 pipeline for identifying European Green Crabs with single-image inference and a live camera feed you can grab frames from (Apple Silicon GPU or CPU).
 - **Vehicle Control Firmware (`firmware/code/code.ino`):** ESP32 flight controller software implementing a 6-thruster holonomic drive vector mixer from 4-channel RC PWM inputs with interrupt-driven pulse width timing.
 - **Autonomous Profiling Float Firmware (`firmware/buoy_30sechold/buoy_30sechold.ino`):** Dual-cycle depth profiling buoy running MS5837 pressure sensor feedback via I2C, staged thruster depth-hold state machine, and Bluetooth telemetry streaming.
 - **Ranger Class Mission Scorer (`mate_scorer.html`):** Standalone zero-dependency HTML5/CSS/JS mission score tracking and penalty calculation cockpit.
@@ -81,7 +81,7 @@ This repository houses the full software stack supporting mission tasks across r
 
 - Python 3.9+
 - [OpenSCAD](https://openscad.org/) (optional, required only for parametric STL compilation)
-- Arduino IDE or CLI with `esp32` board definitions and `ESP32Servo`, `MS5837` libraries
+- Arduino IDE or CLI with `esp32` board definitions 3.x and `ESP32Servo`, `MS5837` libraries
 
 ### Environment Setup
 
@@ -107,15 +107,17 @@ python3 src/main.py
 This launches the top-level menu to trigger:
 1. `measurement_tool.py` — Optical calibration and pipe measurement
 2. `inference.py` — YOLOv8 single image crab detection
-3. `live_inference.py` — Camera feed inference with real-time HUD
-4. `3D_model_gen.py` — Parametric SolidPython generation of Coral Garden structures
+3. `live_inference.py` — Live camera feed; press space to run detection on the current frame
+4. `3D_model_gen.py` — Parametric SolidPython generation of Coral Garden structures (needs a Mac path and two folders first, see [CAD & Mechanical Design](docs/cad-and-mechanics.md#before-you-run-it))
+
+The menu starts each tool with the `python3` command. On Windows that may not be your virtual environment's Python; if a package is reported missing, run the script directly, for example `python src/pipe_measurement/measurement_tool.py`.
 
 ---
 
 ## Subsystem Details
 
 ### 1. Computer Vision & Photogrammetry (`src/`)
-- **Pipe Length Measurement:** Interactive OpenCV tool (`measurement_tool.py`) applying a 4× magnification sub-pixel magnifier. Users calibrate reference scale (e.g. 10 cm tile) and accurately calculate target pipe lengths in the pool.
+- **Pipe Length Measurement:** Interactive OpenCV tool (`measurement_tool.py`) with a 4× zoom window for placing points. Users calibrate reference scale (e.g. 10 cm tile) and accurately calculate target pipe lengths in the pool.
 - **YOLOv8 Crab Detection:** Target detection (`inference.py` / `live_inference.py`) fine-tuned on custom datasets for underwater European Green Crab recognition. Exports confidence scores and detection snapshots. The training set is small (18 images, made from a handful of originals) and there was no separate validation set, so its accuracy on new images has not been measured.
 
 ### 2. Embedded & ROV Control (`*.ino`)
@@ -126,7 +128,7 @@ This launches the top-level menu to trigger:
 **[Open the scorer in your browser](https://anvay2011.github.io/MATEROV_2026/mate_scorer.html)**, or open `mate_scorer.html` from a copy of this repo, to calculate score tallies across:
 - Primary missions (Coral Garden, Biofouling & Invasive Species, Floats)
 - Safety checks, run times, and penalty points
-- Live breakdown with instant reset and print-ready summary
+- A live total for each station. To start again, reload the page.
 
 ---
 
